@@ -24,7 +24,7 @@ export const TodoDetail: FC = () => {
                         id={todo!.id} 
                         status={todo!.status} 
                         invalidateQueriesKeys={[todosApi.queryKeys.TODOS_LIST_QUERY_KEY, todosApi.queryKeys.createTodoDetailQueryKey({id: todo!.id})]} />
-                    <DeleteTodoFeature id={todo!.id} />
+                    <DeleteTodoFeature id={todo!.id} goBack />
                     </>
                 }
             />
