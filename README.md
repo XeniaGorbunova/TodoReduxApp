@@ -1,3 +1,9 @@
+# Repository
+
+The project contains two independent branches with different app implementation. 
+You can find a small todo app with all todos storing in the redux store in the 'main' branch.
+In the branch 'fsd' we are using tanstack queries to store and manage an app state. The project is organized with feature sliced design patterns.
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
