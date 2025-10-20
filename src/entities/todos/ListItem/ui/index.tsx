@@ -14,7 +14,7 @@ export const TodoItem: FC<TodoItemProps> = ({
 }) => {
     return (
         <Link to={id}>
-        <li className={classNames('list-group-item', styles.wr)}>
+        <li className={classNames('list-group-item', 'mb-2', styles.wr)}>
             <div className={classNames(styles.info, 'lead')}>
                 <span className='text-muted'>{index + 1}.</span>
                 <span className={classNames({ [styles.done]: status })}>

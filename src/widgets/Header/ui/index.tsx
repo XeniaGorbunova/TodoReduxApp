@@ -11,8 +11,8 @@ export const Header: FC = () => {
             <Link to='/'>
                 <Logo size="L" />
             </Link>
-            <div className="ms-auto">
-                <NavLink className={({ isActive }) => classNames({ [styles.active]: isActive})} to="/todos">
+            <div className="d-flex align-utems-center ms-auto">
+                <NavLink className={({ isActive }) => classNames(styles.link, { [styles.active]: isActive})} to="/todos">
                     Todos
                 </NavLink>
             </div>

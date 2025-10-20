@@ -5,10 +5,13 @@ import { useChangeStatus, type UseChangeStatusParams } from "./api";
 type ChangeStatusProps  = Pick<Todo, 'id' | 'status'> & UseChangeStatusParams;
 
 export const ChangeStatus: FC<ChangeStatusProps> = ({id, status, invalidateQueriesKeys}) => {
-    const { mutateAsync } = useChangeStatus({ invalidateQueriesKeys });
-    const clickHandler = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const { mutateAsync, isPending } = useChangeStatus({ invalidateQueriesKeys });
+    const clickHandler = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
-        mutateAsync({id, status: !status});
+
+        if (isPending) return
+        
+        await mutateAsync({id, status: !status});
     }
 
     return (

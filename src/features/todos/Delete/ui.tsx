@@ -8,10 +8,13 @@ interface DeleteProps extends Pick<Todo, 'id'> {
 }
 
 export const Delete: FC<DeleteProps> = ({ id, goBack }) => {
-    const { mutateAsync } = useDeleteTodo();
+    const { mutateAsync, isPending } = useDeleteTodo();
     const navigate = useNavigate();
     const clickHandler = async (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault();
+
+        if (isPending) return
+
         await mutateAsync({id});
         if (goBack) {
             navigate('..', {relative: 'path'});
